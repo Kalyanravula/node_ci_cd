@@ -19,4 +19,9 @@ describe("API Tests", () => {
     expect(res.body.user).toBe("kalyan");
   });
 
+  it("GET /api/count should return count", async () => {
+    const res = await request(app).get("/api/count");
+    expect(res.body.count).toBe(1);
+  });
+
 });

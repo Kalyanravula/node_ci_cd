@@ -4,6 +4,8 @@ require("dotenv").config();
 
 app.use(express.json());
 
+let count = 0;
+
 // health check
 app.get("/", (req, res) => {
   res.status(200).send("API is running");
@@ -18,6 +20,11 @@ app.get("/api/hello", (req, res) => {
 app.get("/api/user/:name", (req, res) => {
   const { name } = req.params;
   res.json({ user: name });
+});
+
+app.get("/api/count", (req, res) => {
+  count++;
+  res.json({ count });
 });
 
 module.exports = app;
